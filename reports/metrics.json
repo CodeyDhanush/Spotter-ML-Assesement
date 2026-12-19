@@ -1,0 +1,267 @@
+{
+  "train_rows": 48000,
+  "validation_rows": 12000,
+  "unseen_cities_in_validation": [
+    "Allentown",
+    "Charlotte",
+    "Chicago",
+    "Jackson",
+    "Knoxville",
+    "Laredo",
+    "Norfolk",
+    "San Diego"
+  ],
+  "unseen_lanes_in_validation": 736,
+  "negative_weights_fixed": {
+    "train": 292,
+    "val": 145
+  },
+  "missing_weights_imputed": {
+    "train": 300,
+    "val": 165
+  },
+  "missing_market_index_imputed": {
+    "train": 374,
+    "val": 249
+  },
+  "detected_market_index_jumps": [
+    {
+      "date": "2025-04-16",
+      "jump": 0.1142
+    },
+    {
+      "date": "2025-07-25",
+      "jump": -0.1721
+    },
+    {
+      "date": "2025-10-03",
+      "jump": 0.1236
+    }
+  ],
+  "temporal_holdout_sep_oct": {
+    "Trap_HGB_with_quote_signal": {
+      "MAE_all": 109.81708646383504,
+      "RMSE_all": 634.7937228225892,
+      "MAPE_all": 4.680547775206776,
+      "MedAE": 36.72157823257976,
+      "R2_all": 0.8269680227162063,
+      "MAE_clean": 53.96717430469175,
+      "RMSE_clean": 78.53454584753872,
+      "MAPE_clean": 2.20095113734696,
+      "inlier_n": 9379,
+      "total_n": 9523
+    },
+    "Baseline_Ridge": {
+      "MAE_all": 129.25952991341134,
+      "RMSE_all": 640.8731149643154,
+      "MAPE_all": 5.459924835484367,
+      "MedAE": 47.450807825511674,
+      "R2_all": 0.8236379129640419,
+      "MAE_clean": 73.64717297624024,
+      "RMSE_clean": 109.19112816909292,
+      "MAPE_clean": 2.9963374053812486,
+      "inlier_n": 9379,
+      "total_n": 9523
+    },
+    "HGB_MAE_direct": {
+      "MAE_all": 100.7469989951164,
+      "RMSE_all": 631.4076203132325,
+      "MAPE_all": 4.416677608621773,
+      "MedAE": 30.89782833564027,
+      "R2_all": 0.8288090659824426,
+      "MAE_clean": 44.767150678128914,
+      "RMSE_clean": 63.86271729335505,
+      "MAPE_clean": 1.9081502125477816,
+      "inlier_n": 9379,
+      "total_n": 9523
+    },
+    "Parametric_Huber_log": {
+      "MAE_all": 97.37253600915994,
+      "RMSE_all": 630.4031517025793,
+      "MAPE_all": 4.36299007643171,
+      "MedAE": 28.52574213909861,
+      "R2_all": 0.8293533075687921,
+      "MAE_clean": 41.308690513871916,
+      "RMSE_clean": 58.917033397092816,
+      "MAPE_clean": 1.826821209020768,
+      "inlier_n": 9379,
+      "total_n": 9523
+    },
+    "Hybrid_2Stage_log": {
+      "MAE_all": 86.77264053016447,
+      "RMSE_all": 628.7870219035977,
+      "MAPE_all": 3.8525513713060686,
+      "MedAE": 20.824095711721043,
+      "R2_all": 0.830227141063333,
+      "MAE_clean": 30.570742076860416,
+      "RMSE_clean": 44.12360963307949,
+      "MAPE_clean": 1.3147563824999682,
+      "inlier_n": 9379,
+      "total_n": 9523
+    },
+    "Hybrid_3Stage_log_EB": {
+      "MAE_all": 85.15756985111572,
+      "RMSE_all": 628.2782702773935,
+      "MAPE_all": 3.7817771540845784,
+      "MedAE": 19.873928643462023,
+      "R2_all": 0.8305017563883248,
+      "MAE_clean": 28.953377310572883,
+      "RMSE_clean": 41.89788217019546,
+      "MAPE_clean": 1.2434160631348243,
+      "inlier_n": 9379,
+      "total_n": 9523
+    },
+    "Hybrid_3Stage_rpm_EB": {
+      "MAE_all": 85.8518380016517,
+      "RMSE_all": 627.9728701617313,
+      "MAPE_all": 3.8063324689983817,
+      "MedAE": 20.094862584902785,
+      "R2_all": 0.8306664993198137,
+      "MAE_clean": 29.64703065569421,
+      "RMSE_clean": 43.137331245404596,
+      "MAPE_clean": 1.260750019846024,
+      "inlier_n": 9379,
+      "total_n": 9523
+    },
+    "Final_Hybrid_Ensemble": {
+      "MAE_all": 85.2627968267546,
+      "RMSE_all": 628.0976529339622,
+      "MAPE_all": 3.785339369833373,
+      "MedAE": 19.720885258609087,
+      "R2_all": 0.8305991970397847,
+      "MAE_clean": 29.054582775140354,
+      "RMSE_clean": 42.10678414338175,
+      "MAPE_clean": 1.2432337876908404,
+      "inlier_n": 9379,
+      "total_n": 9523
+    }
+  },
+  "temporal_holdout_monthly_breakdown": {
+    "September_QE": {
+      "MAE_all": 81.09712028153795,
+      "RMSE_all": 610.460773390856,
+      "MAPE_all": 3.3207242355172975,
+      "MedAE": 20.089519688927226,
+      "R2_all": 0.8394047312616987,
+      "MAE_clean": 29.620569748488652,
+      "RMSE_clean": 42.596299424413985,
+      "MAPE_clean": 1.2559040857993606,
+      "inlier_n": 4606,
+      "total_n": 4670
+    },
+    "October_PostQE": {
+      "MAE_all": 89.27139140045368,
+      "RMSE_all": 644.6140306149133,
+      "MAPE_all": 4.232434502175446,
+      "MedAE": 19.273176773409773,
+      "R2_all": 0.8221571130493028,
+      "MAE_clean": 28.508398823905853,
+      "RMSE_clean": 41.62893897557577,
+      "MAPE_clean": 1.2310068040143594,
+      "inlier_n": 4773,
+      "total_n": 4853
+    }
+  },
+  "expanding_window_cv": {
+    "2025-07": {
+      "MAE_all": 86.2656028916381,
+      "RMSE_all": 624.0937906484659,
+      "MAPE_all": 3.4955371525966084,
+      "MedAE": 21.510404972289393,
+      "R2_all": 0.8279923057917713,
+      "MAE_clean": 32.02908590901521,
+      "RMSE_clean": 46.25401876434788,
+      "MAPE_clean": 1.3503358620897967,
+      "inlier_n": 4847,
+      "total_n": 4912
+    },
+    "2025-08": {
+      "MAE_all": 77.91033242575298,
+      "RMSE_all": 613.2246295403941,
+      "MAPE_all": 3.649392197090948,
+      "MedAE": 18.696779190270263,
+      "R2_all": 0.8271145773550457,
+      "MAE_clean": 27.60601227147007,
+      "RMSE_clean": 39.9014419676288,
+      "MAPE_clean": 1.2053549997632913,
+      "inlier_n": 4691,
+      "total_n": 4759
+    },
+    "2025-09": {
+      "MAE_all": 81.09712028153795,
+      "RMSE_all": 610.460773390856,
+      "MAPE_all": 3.3207242355172975,
+      "MedAE": 20.089519688927226,
+      "R2_all": 0.8394047312616987,
+      "MAE_clean": 29.620569748488652,
+      "RMSE_clean": 42.596299424413985,
+      "MAPE_clean": 1.2559040857993606,
+      "inlier_n": 4606,
+      "total_n": 4670
+    },
+    "2025-10": {
+      "MAE_all": 89.03223629863705,
+      "RMSE_all": 644.4831075774232,
+      "MAPE_all": 4.220148409161744,
+      "MedAE": 19.16032283890081,
+      "R2_all": 0.8222293465575796,
+      "MAE_clean": 28.272969941031008,
+      "RMSE_clean": 41.30470139914216,
+      "MAPE_clean": 1.2188972769594968,
+      "inlier_n": 4773,
+      "total_n": 4853
+    }
+  },
+  "unseen_city_stress_test": {
+    "held_out_cities": [
+      "Albany",
+      "Bakersfield",
+      "Chattanooga",
+      "Dallas",
+      "Lubbock",
+      "New York",
+      "Salt Lake City",
+      "Syracuse"
+    ],
+    "metrics": {
+      "Hybrid_2Stage_log": {
+        "MAE_all": 90.18924110204168,
+        "RMSE_all": 629.9442325361729,
+        "MAPE_all": 3.708860522777509,
+        "MedAE": 25.852239769708376,
+        "R2_all": 0.8379756101418464,
+        "MAE_clean": 37.61071367101552,
+        "RMSE_clean": 53.581531040608226,
+        "MAPE_clean": 1.4349895238470376,
+        "inlier_n": 11006,
+        "total_n": 11158
+      },
+      "Final_Hybrid_Ensemble": {
+        "MAE_all": 89.87004755327347,
+        "RMSE_all": 630.0214685108352,
+        "MAPE_all": 3.697725907161257,
+        "MedAE": 25.626272130401276,
+        "R2_all": 0.8379358768505923,
+        "MAE_clean": 37.27760919011364,
+        "RMSE_clean": 52.94050870014954,
+        "MAPE_clean": 1.4238029254846323,
+        "inlier_n": 11006,
+        "total_n": 11158
+      }
+    }
+  },
+  "validation_predictions_summary": {
+    "min": 196.07,
+    "median": 2088.3599999999997,
+    "mean": 2411.512603333333,
+    "max": 7196.79
+  },
+  "december_chart_summary": {
+    "dec_01": 837.53,
+    "dec_15": 849.6,
+    "dec_31": 882.74,
+    "min": 837.53,
+    "max": 882.74,
+    "mean": 858.821612903226
+  }
+}
