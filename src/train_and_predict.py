@@ -1,26 +1,3 @@
-"""
-Spotter Freight Rate Prediction Pipeline
-========================================
-End-to-end training, temporal/unseen-city validation, diagnostic plotting,
-and inference for validation.csv (12,000 loads) and december-chart-inputs.csv (31 days).
-
-Key modeling choices (backed by EDA & validation):
-1. Drops `quote_signal`: adversarial/regime-shifted feature (+0.99 corr in Jan/Feb/Mar/Jun/Sep,
-   -0.99 inverted in Apr/May/Jul/Oct, uncorrelated noise in Aug and in Nov-Dec validation).
-2. Fixes sign-flipped negative `weight` via abs(weight); imputes missing weight with train median.
-3. Imputes missing `market_index` with same-date denoised daily mean `market_index`.
-4. Decomposes daily `market_index` into slow seasonal (`mi_smooth`), 7-day cycle (`mi_weekly`),
-   permanent regime shocks (`mi_jump`, |delta| > 0.04), and load-level deviation (`mi_dev`).
-5. Uses a 3-stage Hybrid Trend-Decomposed model in log-RPM (and RPM) space:
-   - Stage 1: Robust HuberRegressor (extrapolates linear time trend, equipment-specific
-     quarter-end surge, and decomposed market_index shocks cleanly into Nov-Dec).
-   - Stage 2: HistGradientBoostingRegressor (MAE loss) on residuals using smooth spatial
-     coordinates/geometry, distance, weight, equipment, and within-day market_index
-     (generalizes cleanly to the 8 unseen cities in validation.csv).
-   - Stage 3: Empirical-Bayes shrunk city & lane residual offsets learned on training data
-     (improves seen lanes/cities while gracefully shrinking to 0 for unseen cities/lanes).
-"""
-
 from __future__ import annotations
 
 import json
@@ -44,9 +21,7 @@ OUTLIER_LOW_RATIO = 0.70
 OUTLIER_HIGH_RATIO = 1.40
 
 
-# ---------------------------------------------------------------------------
 # Geometry & Feature Engineering
-# ---------------------------------------------------------------------------
 def haversine_miles(lat1: np.ndarray, lon1: np.ndarray, lat2: np.ndarray, lon2: np.ndarray) -> np.ndarray:
     radius = 3958.8
     p1, p2 = np.radians(lat1), np.radians(lat2)
@@ -162,7 +137,7 @@ def build_stage1_features(df: pd.DataFrame) -> pd.DataFrame:
     dtq = df["days_to_qend"].values
     t = df["t"].values / 100.0
 
-    # Smooth quarter-end ramp features (verified active from ~25 days prior to quarter end)
+   
     qe1 = np.maximum(0.0, 26.0 - dtq) / 26.0
     qe2 = np.maximum(0.0, 18.0 - dtq) / 18.0
     qe_sq = qe1 ** 2
@@ -232,10 +207,7 @@ def build_stage2_features(df: pd.DataFrame) -> pd.DataFrame:
         index=df.index,
     )
 
-
-# ---------------------------------------------------------------------------
-# Stage 3: Empirical-Bayes Shrunk Residual Offsets (Pickup, Delivery, Lane)
-# ---------------------------------------------------------------------------
+# Stage 3: Empirical-Bayes Shrunk Residual Offsets
 class EmpiricalBayesOffsets:
     def __init__(self, k_city: float = 25.0, k_lane: float = 12.0, clip_abs: float = 0.25):
         self.k_city = k_city
@@ -247,7 +219,7 @@ class EmpiricalBayesOffsets:
 
     def fit(self, df: pd.DataFrame, residuals: np.ndarray) -> "EmpiricalBayesOffsets":
         tmp = df[["pickup", "delivery"]].copy()
-        # Exclude extreme target corruptions before computing city/lane means
+        
         r = np.asarray(residuals, dtype=float)
         inlier = np.abs(r) <= self.clip_abs
         tmp["r"] = r
@@ -272,9 +244,8 @@ class EmpiricalBayesOffsets:
         return p + d + l
 
 
-# ---------------------------------------------------------------------------
+
 # Hybrid 3-Stage Model Wrapper
-# ---------------------------------------------------------------------------
 class HybridFreightModel:
     def __init__(
         self,
