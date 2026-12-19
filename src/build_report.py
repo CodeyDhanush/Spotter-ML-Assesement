@@ -1,5 +1,3 @@
-"""Generate a polished Spotter ML Assessment report (DOCX) and refresh model_comparison.png."""
-
 from __future__ import annotations
 
 import json
